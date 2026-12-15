@@ -3,6 +3,8 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 window.$=$; window.$$=$$;
+const ASSETS=(()=>{try{const s=document.currentScript&&document.currentScript.src;if(s)return s.replace(/app\.js(\?.*)?$/,'')}catch(e){}return '../assets/'})();
+window.MSE_ASSETS=ASSETS;
 
 /* ---------- stockage local (progression) ---------- */
 const KEY='mse-eg-progression';
@@ -164,8 +166,11 @@ window.initChapter=function(CH,METH,POOL){
     b.innerHTML=`<div class="score">${ringSVG(chapterPct(),90,'#fff')}<div><b>${chapterPct()} %</b><br><small>Réussite sur l’ensemble des activités du chapitre (questions non évaluées = 0). Quiz : ${st.quiz?st.quiz.best+' %':'non fait'}.</small></div></div>
       <div class="tw"><table><thead><tr><th>Activité</th><th>Terminée</th><th>Réponses évaluées</th><th>Réussite</th></tr></thead><tbody>${rows}</tbody></table></div>
       <h3 style="color:var(--navy)">Barème indicatif</h3>${dec(CH.bareme)}
-      <div class="btns" style="margin-top:16px"><button class="btn navy" onclick="window.print()">🖨 Imprimer mes réponses</button><button class="btn line" id="reset">Recommencer le chapitre</button></div>`;
+      <div class="btns" style="margin-top:16px"><button class="btn" onclick="window.openTrace&&openTrace()">📄 Ma trace écrite (PDF / e-mail)</button><button class="btn navy" onclick="window.print()">🖨 Imprimer mes réponses</button><button class="btn line" id="reset">Recommencer le chapitre</button></div>`;
     $('#reset').onclick=()=>{if(confirm('Effacer vos réponses et vos résultats pour ce chapitre ?')){Store.setCh(N,{ans:{},tbl:{},done:{},ev:{},quiz:null});location.reload()}};}
+  /* trace écrite : PDF des réponses + corrigés, envoi par e-mail */
+  (function(){const go=()=>window.initTrace&&window.initTrace({CH,getSt:()=>st,cor,actPts});
+    if(window.initTrace)go();else{const s=document.createElement('script');s.src=ASSETS+'trace.js?v=1';s.onload=go;document.head.appendChild(s)}})();
   function fmt(x){return (Math.round(x*100)/100).toString().replace('.',',')}
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
   if(location.hash==='#activites')show('acts');
