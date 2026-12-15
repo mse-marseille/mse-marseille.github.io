@@ -1,0 +1,31 @@
+/* BTS MSE – compléments */
+.subnav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:40}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.subnav a{white-space:nowrap;text-decoration:none;color:var(--navy);font-weight:700;font-size:14.5px;padding:8px 12px;border-radius:9px}
+.subnav a.on,.subnav a:hover{background:var(--navy);color:#fff}
+figure.ill{margin:18px 0;text-align:center}
+figure.ill img{max-height:260px;border-radius:14px}
+.box{border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--light);border-left:5px solid var(--navy)}
+.box .bt{font-weight:800;font-size:13.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.box p{margin:6px 0}
+.b-def{background:#fff4ec;border-left-color:var(--orange)}.b-def .bt{color:var(--orange)}
+.b-retenir{background:var(--navy);color:#fff;border-left-color:var(--orange)}.b-retenir .bt{color:var(--orange2)}
+.b-savoir{background:#eef7ff;border-left-color:#2c7fb8}.b-savoir .bt{color:#2c7fb8}
+.b-methode{background:#effaf3;border-left-color:#1E8E5A}.b-methode .bt{color:#1E8E5A}
+.b-doc{background:#fffdf5;border:1px solid #efe3c4;border-left:5px solid #d9a400}.b-doc .bt{color:#a37b00}
+.b-debat{background:#f6efff;border-left-color:#8e44ad}.b-debat .bt{color:#8e44ad}
+.b-projet{background:#fff0f4;border-left-color:#c0396b}.b-projet .bt{color:#c0396b}
+.b-consigne{background:var(--peach);border-left-color:var(--orange)}.b-consigne .bt{color:var(--orange)}
+.b-obj{background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange)}
+.b-conseil{background:#f4f4f4}
+.go-act{cursor:pointer;background:var(--orange);color:#fff;border-radius:12px;padding:11px 16px;margin:16px 0;font-size:15.5px;box-shadow:var(--sh)}
+.go-act:hover{filter:brightness(1.06)}
+.sub-h{color:var(--navy);font-size:18px;margin:20px 0 8px}
+.dossier{display:inline-block;background:var(--navy);color:#fff;font-weight:800;border-radius:8px;padding:4px 10px;margin:0 0 8px;font-size:14px}
+.infot td:first-child{font-weight:700;color:var(--navy);width:32%}
+.ctitle{color:var(--navy)}
+.tile .tprog{height:7px;background:rgba(255,255,255,.25);border-radius:9px;margin-top:12px;overflow:hidden}
+.tile .tprog i{display:block;height:100%;width:0;background:var(--orange);border-radius:9px}
+.tile small.tpl{color:#dfe7f1}
+.eplist td:first-child{white-space:nowrap}
+@media print{.subnav{display:none}}

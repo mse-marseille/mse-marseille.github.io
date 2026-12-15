@@ -1,0 +1,77 @@
+/* MCO Toulon – rubrique CEJM */
+.calc{background:var(--peach);border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px;margin:10px 0;font-variant-numeric:tabular-nums}
+.calc div{margin:3px 0}
+blockquote.quote{background:var(--light);border-left:4px solid var(--navy);border-radius:8px;margin:12px 0;padding:10px 16px;font-style:italic}
+blockquote.quote p{margin:6px 0}
+.mlist{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:16px 0}
+.mlist div{background:var(--light);border-radius:12px;padding:12px 16px;border-left:4px solid var(--orange)}
+.mlist small{display:block;color:var(--orange);font-weight:800;letter-spacing:.6px}
+.mlist b{display:block;color:var(--navy)}
+.mlist span{font-size:13.5px;color:var(--muted)}
+.theme-title{display:flex;gap:12px;align-items:baseline;color:var(--navy);margin:34px 0 14px;font-size:21px}
+.theme-title span{background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.7px;border-radius:7px;padding:3px 9px;white-space:nowrap}
+.year-h{display:flex;align-items:center;gap:14px;margin:10px 0 0}
+.year-h b{background:var(--orange);color:#fff;border-radius:10px;padding:4px 12px}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:20px 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.fact b{display:block;font-size:26px;color:var(--orange);line-height:1.15}
+.fact span{color:var(--muted);font-size:14.5px}
+.cols2{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.boxm{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh)}
+.boxm h3{margin:0 0 8px;color:var(--navy);font-size:19px}
+.boxm.eco{border-top:5px solid #2c7fb8}.boxm.dro{border-top:5px solid #8e44ad}.boxm.man{border-top:5px solid #1E8E5A}.boxm.gen{border-top:5px solid var(--orange)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;color:#fff;letter-spacing:.4px}
+.tag.Économie{background:#2c7fb8}.tag.Droit{background:#8e44ad}.tag.Management{background:#1E8E5A}
+.timeline{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0}
+.timeline div{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px}
+.timeline b{display:block;color:var(--orange2);font-size:20px}
+.timeline span{font-size:14px}
+/* sujets */
+.sj{display:grid;grid-template-columns:260px 1fr;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin:0 0 22px}
+.sj .ph{background:var(--navy) center/cover no-repeat;min-height:200px}
+.sj .bd{padding:18px 22px}
+.sj h3{margin:4px 0 6px;color:var(--navy);font-size:23px}
+.sj .meta{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.sj .btns{margin-top:12px}
+.sj.soon{opacity:.75}
+@media(max-width:700px){.sj{grid-template-columns:1fr}.sj .ph{min-height:150px}}
+/* pas à pas */
+.steps5{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.steps5 button{flex:1 1 150px;background:var(--light);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-weight:700;color:var(--navy);cursor:pointer;text-align:left;font-size:14.5px}
+.steps5 button small{display:block;color:var(--orange);font-weight:800;font-size:11.5px;letter-spacing:.6px}
+.steps5 button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.steps5 button.ok::after{content:" ✓";color:var(--ok)}
+.st-pane{display:none}.st-pane.on{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;position:sticky;top:70px;z-index:5;background:#fff;padding:8px 0}
+.legend button{border:2px solid transparent;border-radius:9px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:14px}
+.legend button.sel{border-color:var(--ink)}
+.hl-acteur,.lg-acteur{background:#cfe3ff}
+.hl-chiffre,.lg-chiffre{background:#ffd9b8}
+.hl-probleme,.lg-probleme{background:#ffc9c9}
+.hl-notion,.lg-notion{background:#c9f0d6}
+.lg-eff{background:#eee}
+mark[class^="hl-"]{border-radius:4px;padding:0 2px;color:inherit;cursor:pointer}
+.ctx{background:#fffdf7;border:1px solid #efe6cf;border-radius:var(--r);padding:18px 22px;font-size:17px;line-height:1.75;user-select:text}
+.ctx p{margin:0 0 12px}
+.ctx.model mark{cursor:default}
+.mintro{background:var(--light);border-radius:12px;padding:12px 16px;margin:10px 0 16px}
+.anq{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:0 0 14px;background:#fff}
+.anq .qq2{font-weight:700;color:var(--navy);margin:0 0 8px}
+.anq .grid4{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.anq label{font-size:13px;font-weight:700;color:var(--muted)}
+.anq input,.anq select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;font-size:14.5px}
+.anq .model{display:none;background:var(--peach);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15px}
+.anq .model.on{display:block}
+.pq{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 18px;background:#fff;box-shadow:var(--sh)}
+.pq h4{margin:0 0 6px;color:var(--navy);font-size:18px}
+.pq .info{font-size:14px;color:var(--muted);margin:0 0 10px}
+.pq textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15.5px;resize:vertical}
+.pq .cor{display:none;margin-top:14px;background:#f3faf6;border:1px solid #bfe3cf;border-radius:12px;padding:14px 18px}
+.pq .cor.on{display:block}
+.pq .cor h5{margin:0 0 8px;color:var(--ok);font-size:16px}
+.pq .tipm{display:none;background:#fff8e6;border:1px solid #f1d58a;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14.5px}
+.pq .tipm.on{display:block}
+.chrono{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:var(--r);padding:12px 16px;margin:0 0 18px}
+.chrono b{font-size:26px;font-variant-numeric:tabular-nums}
+.chrono .btn{padding:7px 12px;font-size:14px}
+@media print{.top,.tabs,.side,footer,.steps5,.legend,.chrono{display:none!important}.st-pane{display:block!important}}
