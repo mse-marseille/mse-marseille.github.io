@@ -170,7 +170,7 @@ window.initChapter=function(CH,METH,POOL){
     $('#reset').onclick=()=>{if(confirm('Effacer vos réponses et vos résultats pour ce chapitre ?')){Store.setCh(N,{ans:{},tbl:{},done:{},ev:{},quiz:null});location.reload()}};}
   /* trace écrite : PDF des réponses + corrigés, envoi par e-mail */
   (function(){const go=()=>window.initTrace&&window.initTrace({CH,getSt:()=>st,cor,actPts});
-    if(window.initTrace)go();else{const s=document.createElement('script');s.src=ASSETS+'trace.js?v=1';s.onload=go;document.head.appendChild(s)}})();
+    if(window.initTrace)go();else{const s=document.createElement('script');s.src=ASSETS+'trace.js?v=2';s.onload=go;document.head.appendChild(s)}})();
   function fmt(x){return (Math.round(x*100)/100).toString().replace('.',',')}
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
   if(location.hash==='#activites')show('acts');

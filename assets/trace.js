@@ -5,7 +5,7 @@
 /* Adresse du service d'envoi (Google Apps Script de M. Bensaad).
    Vide = pas de service : le site propose alors le partage (téléphone, tablette)
    ou le téléchargement du PDF avec un e-mail pré-rempli. */
-const MAIL_ENDPOINT='';
+const MAIL_ENDPOINT='https://script.google.com/macros/s/AKfycbzY2oZovAUYHuE6bvlK4snN7Atza_IKGDrBZjMIk4LqoMoAUmI30FGy5GrHy_huKQK2/exec';
 
 const BASE=(window.MSE_ASSETS||'../assets/');
 const PROF='mse-eg-etudiant';
