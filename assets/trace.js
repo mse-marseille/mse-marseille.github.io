@@ -33,6 +33,10 @@ function css(){
   const s=document.createElement('style');s.id='trace-css';
   s.textContent=`
 .tabs button.trace-tab{color:${ORANGE}}
+.trace-fab{position:fixed;right:18px;bottom:18px;z-index:150;background:${ORANGE};color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:800;font-size:16px;box-shadow:0 8px 24px rgba(20,39,63,.35);cursor:pointer}
+.trace-fab:hover{filter:brightness(1.07)}
+@media (max-width:600px){.trace-fab{right:12px;bottom:12px;padding:12px 16px;font-size:15px}}
+@media print{.trace-fab{display:none!important}}
 .trace-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .tm-back{position:fixed;inset:0;box-sizing:border-box;background:rgba(20,39,63,.55);z-index:200;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 12px}
 .tm-back.on{display:flex}
@@ -74,7 +78,10 @@ window.initTrace=function(ctx){
 
   /* bouton dans la barre d'onglets */
   const tw=$('.tabs .wrap');
-  if(tw&&!$('.trace-tab',tw)){const b=document.createElement('button');b.className='trace-tab';b.type='button';b.textContent='📄 Ma trace écrite';b.onclick=()=>open();tw.appendChild(b)}
+  if(tw&&!$('.trace-tab',tw)){const b=document.createElement('button');b.className='trace-tab';b.type='button';b.textContent='📄 Ma trace écrite';b.onclick=()=>open();
+    const acts=$('button[data-p=acts]',tw);acts?acts.after(b):tw.appendChild(b)}
+  /* bouton flottant, toujours visible */
+  if(!$('.trace-fab')){const f=document.createElement('button');f.className='trace-fab';f.type='button';f.innerHTML='📄 <span>Ma trace écrite</span>';f.title='Ma trace écrite : PDF de mes réponses et des corrigés, envoi par e-mail';f.onclick=()=>open();document.body.appendChild(f)}
 
   /* bouton dans chaque activité */
   $$('.act').forEach(act=>{
