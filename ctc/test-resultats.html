@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Résultats du test CTC · Espace professeur</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A5F'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' fill='%23E8590C' text-anchor='middle'%3EMSE%3C/text%3E%3C/svg%3E">
+<style>
+:root{--navy:#1F3A5F;--navy2:#14273F;--or:#E8590C;--ok:#1E8E5A;--ko:#C0392B;--line:#dde3ea;--light:#f3f6fa;--ink:#1d2430;--mute:#5b6575}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--light)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2,h3{color:var(--navy);line-height:1.2}
+button,.b{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 15px;font-weight:700;min-height:44px;background:var(--or);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.b2{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+input,textarea{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);width:100%}
+:focus-visible{outline:3px solid #f6b48a;outline-offset:1px}
+.card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(20,39,63,.07)}
+.hide{display:none!important}
+.scroll{overflow-x:auto}
+</style></head><body>
+
+<style>
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy2),var(--navy) 60%,#2c5384);padding:16px}
+#login .card{width:min(420px,100%);text-align:center}
+#lmsg{color:var(--ko);min-height:22px;margin-top:10px}
+</style>
+<section id="login"><form class="card" id="lf"><h1 style="font-size:24px;margin:6px 0">Espace professeur</h1><p style="color:var(--mute);margin:0 0 14px">Test CTC · La communication professionnelle avec le client</p>
+<input type="password" id="mdp" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="current-password"><button style="width:100%;margin-top:12px;justify-content:center">Entrer</button><div id="lmsg" role="alert"></div></form></section>
+
+<style>
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+header h1{color:#fff;font-size:clamp(22px,3vw,30px);margin:0;flex:1 1 320px}
+#state{border-radius:999px;padding:7px 14px;font-weight:800}
+#state.on{background:#7fe0ad;color:#0b3d22}#state.off{background:#ffd2c2;color:#6b1a00}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.kpi{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(20,39,63,.07)}
+.kpi b{display:block;font-size:32px;color:var(--navy);line-height:1.1}.kpi span{color:var(--mute);font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(20,39,63,.07)}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#eaf0f7;color:var(--navy);font-size:14px}
+tbody tr{cursor:pointer}tbody tr:hover,tbody tr.sel{background:#fff4ec}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.t-run{background:#e6f0ff;color:#1d4f91}.t-ok{background:#ddf5e8;color:#0f5c37}.t-fr{background:var(--ko);color:#fff}.t-time{background:#fff1d6;color:#7a5200}
+.dots b{display:inline-block;width:10px;height:10px;border-radius:50%;background:#cfd7e2;margin-right:3px}.dots b.u{background:var(--or)}.dots b.x{background:var(--ko)}
+</style>
+<section id="app" class="hide">
+<header><div class="wrap"><h1>Résultats · Test CTC « La communication professionnelle avec le client »</h1><span id="state"></span><button id="toggle" class="b2" style="background:#fff">…</button></div></header>
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <div class="tools"><button class="b2" id="refresh">Actualiser</button><button class="b2" id="csv">Exporter les notes (CSV)</button><a class="b b2" id="sheet" target="_blank" rel="noopener">Ouvrir le tableau Google</a><button class="b2" id="key">Voir le corrigé</button></div>
+  <p style="color:var(--mute);font-size:14px;margin:0 0 10px">Lien à donner aux étudiants : <b id="link"></b> · La liste s’actualise toute seule pendant le test. Cliquez sur une copie pour la corriger. <b>*</b> = note du mini-cas proposée automatiquement, à vérifier.</p>
+  <div class="scroll"><table><thead><tr><th>Nom</th><th>Prénom</th><th>Classe</th><th>Statut</th><th>Sorties</th><th>QCM /6</th><th>Classement /2</th><th>Cas /12</th><th>Note /20</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p id="empty" class="card hide" style="text-align:center;color:var(--mute)">Aucune copie pour l’instant. Ouvrez le test, puis donnez le lien aux étudiants.</p>
+</div>
+</section>
+
+<style>
+#detail{position:fixed;inset:0;background:rgba(10,20,35,.6);z-index:30;display:flex;justify-content:flex-end}
+#panel{background:var(--light);width:min(860px,100%);height:100%;overflow-y:auto;padding:0 0 40px}
+#ph{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#ph h2{color:#fff;margin:0;font-size:21px;flex:1 1 220px}
+#ptot{background:var(--or);border-radius:10px;padding:6px 12px;font-weight:800;font-size:20px}
+#pbody{padding:0 18px}
+.qa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.qa:last-child{border:0}
+.mk{font-weight:800}.good{color:var(--ok)}.bad{color:var(--ko)}
+.ans{background:#fff4ec;border-left:4px solid var(--or);border-radius:8px;padding:10px 12px;white-space:pre-wrap;margin:8px 0}
+.ans.vide{background:#f6f6f6;border-color:#bbb;color:#888;font-style:italic}
+.att{background:#eef7ff;border-left:4px solid #2c7fb8;border-radius:8px;padding:10px 12px;font-size:15px;margin:8px 0}
+.crit{font-size:14px;color:var(--mute);margin:6px 0}.crit li.hit{color:var(--ok);font-weight:600}
+.note{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.note input{width:90px;text-align:center}
+.sugg{font-size:14px;color:var(--mute)}
+#pmsg{font-weight:700}
+</style>
+<div id="detail" class="hide"><div id="panel" role="dialog" aria-modal="true" aria-labelledby="pname">
+  <div id="ph"><h2 id="pname"></h2><span id="ptot"></span><button id="psave">Enregistrer la note</button><button class="b2" id="pclose" style="background:#fff">Fermer</button></div>
+  <div id="pbody"></div>
+</div></div>
+
+<div id="keyv" class="hide" style="position:fixed;inset:0;background:rgba(10,20,35,.6);z-index:40;overflow-y:auto;padding:20px"><div class="card" style="max-width:860px;margin:0 auto" id="keyc"></div></div>
+
+<script>
+{
+/* Adresse du service Google de M. Bensaad (même adresse que dans test-communication.html) */
+const API='';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fr=n=>String(Math.round(Number(n||0)*100)/100).replace('.',',');
+let MDP='',D=null,cur=null,timer=null;
+try{MDP=sessionStorage.getItem('mse-test-prof')||''}catch(e){}
+
+async function call(action,data){
+  if(!API)throw new Error('Service non installé (adresse manquante).');
+  const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({action,mdp:MDP},data||{}))});
+  return r.json();
+}
+
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();MDP=$('#mdp').value;$('#lmsg').textContent='Vérification…';await load(true)});
+if(MDP)load(true);
+
+async function load(first){
+  try{
+    const r=await call('admin_list');
+    if(!r.ok){if(r.err==='mdp'){MDP='';$('#lmsg').textContent='Mot de passe incorrect.'}else $('#lmsg').textContent=r.err;return}
+    try{sessionStorage.setItem('mse-test-prof',MDP)}catch(e){}
+    D=r;$('#login').classList.add('hide');$('#app').classList.remove('hide');paint();
+    if(first&&!timer)timer=setInterval(()=>{if(D&&$('#detail').classList.contains('hide'))load()},20000);
+  }catch(err){$('#lmsg').textContent=err.message||'Connexion impossible.'}
+}
+
+const C=()=>D.test.parties[2];
+function partC(c){return C().questions.reduce((s,q)=>s+(q.id in (c.noteC||{})?Number(c.noteC[q.id]):Number((c.suggC||{})[q.id]||0)),0)}
+function enCours(c){return c.statut==='en cours'}
+function tag(s){const cl=/FRAUDE/.test(s)?'t-fr':s==='en cours'?'t-run':/temps|délai/.test(s)?'t-time':'t-ok';return `<span class="tag ${cl}">${esc(s)}</span>`}
+function dots(n){const m=D.max;return '<span class="dots">'+Array.from({length:m+1},(_,i)=>`<b class="${i<n?(i>=m?'x':'u'):''}"></b>`).join('')+'</span> '+n}
+
+function paint(){
+  $('#state').textContent=D.open?'Test ouvert':'Test fermé';$('#state').className=D.open?'on':'off';
+  $('#toggle').textContent=D.open?'Fermer le test':'Ouvrir le test';
+  $('#sheet').href=D.url;$('#link').textContent=location.href.replace(/test-resultats\.html.*$/,'test-communication.html');
+  const cs=D.copies.slice().sort((a,b)=>a.nom.localeCompare(b.nom,'fr')||a.prenom.localeCompare(b.prenom,'fr'));
+  const rendues=cs.filter(c=>!enCours(c)),fr_=cs.filter(c=>/FRAUDE/.test(c.statut)).length;
+  const moy=rendues.length?rendues.reduce((s,c)=>s+Number(c.total||0),0)/rendues.length:0;
+  $('#kpis').innerHTML=[[cs.filter(enCours).length,'en train de composer'],[rendues.length,'copies rendues'],[rendues.length?fr(moy):'–','moyenne /20'],[fr_,'copies bloquées (fraude)']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  $('#empty').classList.toggle('hide',cs.length>0);
+  $('#tb').innerHTML=cs.map(c=>`<tr data-s="${esc(c.sid)}"><td><b>${esc(c.nom)}</b></td><td>${esc(c.prenom)}</td><td>${esc(c.classe)}</td><td>${tag(c.statut)}</td><td>${dots(c.sorties)}</td>
+    <td class="n">${enCours(c)?'–':fr(c.noteA)}</td><td class="n">${enCours(c)?'–':fr(c.noteB)}</td><td class="n">${enCours(c)?'–':fr(partC(c))+(Object.keys(c.noteC||{}).length<C().questions.length?' *':'')}</td><td class="n"><b>${enCours(c)?'–':fr(c.total)}</b></td></tr>`).join('');
+}
+$('#refresh').onclick=()=>load();
+$('#toggle').onclick=async()=>{$('#toggle').disabled=true;try{const r=await call('admin_open',{open:!D.open});if(r.ok){D.open=r.open;paint()}}finally{$('#toggle').disabled=false}};
+$('#tb').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)openCopy(tr.dataset.s)});
+
+/* ---------- correction d'une copie ---------- */
+function openCopy(sid){
+  cur=D.copies.find(c=>c.sid===sid);if(!cur)return;
+  const T=D.test,A=T.parties[0],B=T.parties[1],R=cur.reponses||{};
+  $('#pname').textContent=cur.prenom+' '+cur.nom+(cur.classe?' · '+cur.classe:'');
+  let h=`<div class="card"><p style="margin:0">${tag(cur.statut)} &nbsp; Sorties : ${dots(cur.sorties)}</p>
+    <p class="sugg" style="margin:8px 0 0">Début : ${cur.debut?new Date(cur.debut).toLocaleString('fr-FR'):'–'} · Fin : ${cur.fin?new Date(cur.fin).toLocaleString('fr-FR'):'–'}</p></div>`;
+  h+=`<div class="card"><h3 style="margin-top:0">${esc(A.titre)} : ${fr(cur.noteA)} / ${fr(A.questions.length*A.pts)}</h3>`+A.questions.map(q=>{
+    const a=R[q.id],ok=String(a)===String(q.r);
+    return `<div class="qa"><span class="mk ${ok?'good':'bad'}">${ok?'✓':'✗'}</span><div><b>${esc(q.id)}.</b> ${esc(q.q)}<br><span class="${ok?'good':'bad'}">${a===undefined||a===''?'Sans réponse':esc(q.o[a])}</span>${ok?'':`<br><span class="sugg">Attendu : ${esc(q.o[q.r])}</span>`}</div></div>`}).join('')+'</div>';
+  h+=`<div class="card"><h3 style="margin-top:0">${esc(B.titre)} : ${fr(cur.noteB)} / ${fr(B.items.length*B.pts)}</h3>`+B.items.map(it=>{
+    const a=R[it.id],ok=String(a)===String(it.r);
+    return `<div class="qa"><span class="mk ${ok?'good':'bad'}">${ok?'✓':'✗'}</span><div><b>${esc(it.t)}</b> : <span class="${ok?'good':'bad'}">${a===undefined||a===''?'sans réponse':esc(B.cats[a])}</span>${ok?'':` <span class="sugg">(attendu : ${esc(B.cats[it.r])})</span>`}</div></div>`}).join('')+'</div>';
+  h+=`<h3>${esc(C().titre)}</h3><p class="sugg">La note proposée vient d’une recherche de mots-clés : vérifiez-la et corrigez-la si besoin.</p>`;
+  C().questions.forEach(q=>{
+    const txt=String(R[q.id]||'').trim(),sug=(cur.suggC||{})[q.id]||0,val=(cur.noteC||{})[q.id];
+    const n=' '+txt.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,"'")+' ';
+    h+=`<div class="card"><p style="margin-top:0"><b>${esc(q.id)}.</b> ${esc(q.q)} <b style="color:var(--or)">(${fr(q.pts)} pt${q.pts>1?'s':''})</b></p>
+      <div class="ans${txt?'':' vide'}">${txt?esc(txt):'Pas de réponse'}</div>
+      <details><summary class="sugg" style="cursor:pointer">Réponse attendue et critères</summary><div class="att">${esc(q.attendu)}</div>
+      <ul class="crit">${q.criteres.map(cr=>{const hit=cr.k.some(k=>new RegExp(k.replace(/[\/\\^$*+?()|[\]{}]/g,'\\$&')).test(n))&&(!cr.et||cr.et.every(k=>n.includes(k)));return `<li class="${hit&&txt.length>=8?'hit':''}">${esc(cr.l)} (${fr(cr.p)})</li>`}).join('')}</ul></details>
+      <div class="note"><label for="n-${q.id}"><b>Note</b></label><input id="n-${q.id}" inputmode="decimal" data-q="${q.id}" value="${val!==undefined?fr(val):''}" placeholder="${fr(sug)}"> <span>/ ${fr(q.pts)}</span><span class="sugg">proposée : ${fr(sug)}</span></div></div>`;
+  });
+  h+=`<div class="card"><label for="pcom"><b>Commentaire pour l’étudiant</b></label><textarea id="pcom" rows="3">${esc(cur.commentaire||'')}</textarea>
+    <p id="pmsg"></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button id="psave2">Enregistrer la note</button><button class="b2" id="preset">Autoriser à repasser le test</button></div></div>`;
+  $('#pbody').innerHTML=h;
+  $('#detail').classList.remove('hide');$('#panel').scrollTop=0;total();
+  $('#pbody').addEventListener('input',total);
+  $('#psave2').onclick=saveCopy;
+  $('#preset').onclick=resetCopy;
+}
+function notes(){const o={};document.querySelectorAll('#pbody [data-q]').forEach(i=>{const v=i.value.trim().replace(',','.');if(v!==''&&!isNaN(Number(v)))o[i.dataset.q]=Number(v)});return o}
+function total(){if(!cur)return;const n=notes();const c=C().questions.reduce((s,q)=>s+Math.min(q.pts,q.id in n?n[q.id]:Number((cur.suggC||{})[q.id]||0)),0);$('#ptot').textContent=enCours(cur)?'en cours':fr(Number(cur.noteA||0)+Number(cur.noteB||0)+c)+' / 20'}
+async function saveCopy(){
+  $('#pmsg').textContent='Enregistrement…';$('#pmsg').style.color='';
+  try{const r=await call('admin_grade',{sid:cur.sid,noteC:notes(),commentaire:$('#pcom').value});
+    if(r.ok){$('#pmsg').textContent='Note enregistrée : '+fr(r.total)+' / 20';$('#pmsg').style.color='var(--ok)';await load()}else throw new Error(r.err)}
+  catch(e){$('#pmsg').textContent='Échec : '+(e.message||e);$('#pmsg').style.color='var(--ko)'}
+}
+let armReset=false;
+async function resetCopy(){
+  if(!armReset){armReset=true;$('#preset').textContent='Confirmer : supprimer cette copie';$('#preset').style.background='var(--ko)';$('#preset').style.color='#fff';return}
+  armReset=false;
+  try{const r=await call('admin_reset',{sid:cur.sid});if(r.ok){close();await load()}else throw new Error(r.err)}catch(e){$('#pmsg').textContent='Échec : '+(e.message||e)}
+}
+function close(){$('#detail').classList.add('hide');armReset=false;cur=null}
+$('#psave').onclick=saveCopy;$('#pclose').onclick=close;
+$('#detail').addEventListener('click',e=>{if(e.target.id==='detail')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('#keyv').classList.add('hide')}});
+
+/* ---------- corrigé ---------- */
+$('#key').onclick=()=>{
+  const T=D.test,[A,B,Cc]=T.parties;
+  $('#keyc').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Corrigé · ${esc(T.titre)}</h2><button class="b2" id="kclose">Fermer</button></div>
+  <h3>${esc(A.titre)}</h3><ol>${A.questions.map(q=>`<li>${esc(q.q)} <b class="good">${esc(q.o[q.r])}</b></li>`).join('')}</ol>
+  <h3>${esc(B.titre)}</h3><ul>${B.items.map(i=>`<li>${esc(i.t)} : <b class="good">${esc(B.cats[i.r])}</b></li>`).join('')}</ul>
+  <h3>${esc(Cc.titre)}</h3>${Cc.questions.map(q=>`<p><b>${esc(q.id)}.</b> ${esc(q.q)} <b>(${fr(q.pts)})</b></p><div class="att">${esc(q.attendu)}</div>`).join('')}`;
+  $('#keyv').classList.remove('hide');$('#kclose').onclick=()=>$('#keyv').classList.add('hide');
+};
+
+/* ---------- export ---------- */
+$('#csv').onclick=()=>{
+  const qs=C().questions;
+  const head=['Nom','Prénom','Classe','Statut','Sorties','QCM /6','Classement /2',...qs.map(q=>q.id+' /'+fr(q.pts)),'Note /20','Commentaire'];
+  const rows=D.copies.map(c=>[c.nom,c.prenom,c.classe,c.statut,c.sorties,fr(c.noteA),fr(c.noteB),...qs.map(q=>fr(q.id in (c.noteC||{})?c.noteC[q.id]:(c.suggC||{})[q.id]||0)),fr(c.total),c.commentaire||'']);
+  const csv='﻿'+[head,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Notes test CTC communication.csv';document.body.appendChild(a);a.click();a.remove();
+};
+}
+</script>
+</body></html>

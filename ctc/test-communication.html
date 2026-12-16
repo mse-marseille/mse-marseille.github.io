@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Test en ligne · CTC · BTS MSE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A5F'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' fill='%23E8590C' text-anchor='middle'%3EMSE%3C/text%3E%3C/svg%3E">
+<style>
+:root{--navy:#1F3A5F;--navy2:#14273F;--or:#E8590C;--ok:#1E8E5A;--ko:#C0392B;--line:#dde3ea;--light:#f3f6fa;--ink:#1d2430;--mute:#5b6575}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--light)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+h1,h2,h3{color:var(--navy);line-height:1.2}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:12px 18px;font-weight:700;min-height:44px}
+.btn{background:var(--or);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.btn2{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+input,select,textarea{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #f6b48a;outline-offset:1px;border-color:var(--or)}
+.card{background:#fff;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 2px 10px rgba(20,39,63,.07)}
+.hide{display:none!important}
+</style></head>
+<body>
+
+<style>
+#intro{background:linear-gradient(135deg,var(--navy2),var(--navy) 60%,#2c5384);color:#fff;min-height:100vh;padding:28px 0 40px}
+#intro h1{color:#fff;font-size:clamp(28px,5vw,44px);margin:14px 0 6px}
+.lg{display:inline-block;background:var(--or);color:#fff;font-weight:800;border-radius:9px;padding:4px 10px;font-size:14px}
+.sub{color:#cfdbea;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.rules{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 20px}
+.rules h2{color:#fff;font-size:19px;margin:0 0 10px}
+.rules li{margin:6px 0}.rules b{color:#ffc59c}
+#form{color:var(--ink)}#form label{display:block;font-weight:700;font-size:14.5px;margin:12px 0 5px;color:var(--navy)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:15px}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+#imsg{min-height:22px;margin-top:10px;color:var(--ko);font-weight:600}
+</style>
+<section id="intro"><div class="wrap">
+  <span class="lg">BTS MSE · CTC</span>
+  <h1>Test en ligne : la communication professionnelle avec le client</h1>
+  <p class="sub">Communication et techniques commerciales · 1re année · M. Bensaad · Durée : 60 minutes · Noté sur 20</p>
+  <div class="grid">
+    <div class="rules">
+      <h2>Règles du test</h2>
+      <ul>
+        <li>Le test se fait <b>uniquement sur cette page</b>, en plein écran.</li>
+        <li>Quitter la page (autre onglet, autre application, réduire la fenêtre, recharger) compte comme une <b>sortie</b>.</li>
+        <li>Vous avez droit à <b>2 sorties au maximum</b>. À la <b>3e</b>, votre copie est <b>envoyée et bloquée</b> automatiquement, et M. Bensaad est prévenu.</li>
+        <li>Le copier-coller et le clic droit sont désactivés.</li>
+        <li>Vos réponses sont enregistrées au fur et à mesure. À la fin du temps, la copie part toute seule.</li>
+        <li>Une seule copie par personne.</li>
+      </ul>
+    </div>
+    <form id="form" class="card" style="margin:0" autocomplete="off">
+      <h2 style="margin:0 0 4px;font-size:21px">Identification</h2>
+      <label for="nom">Nom</label><input id="nom" required maxlength="40">
+      <label for="prenom">Prénom</label><input id="prenom" required maxlength="40">
+      <label for="classe">Classe</label><input id="classe" value="BTS MSE 1" maxlength="30">
+      <div class="chk"><input type="checkbox" id="ok"><label for="ok" style="margin:0;font-weight:400;color:var(--ink)">J’ai lu les règles et je m’engage à travailler seul(e), sans document ni aide.</label></div>
+      <button class="btn" id="go" type="submit" style="width:100%">Commencer le test</button>
+      <div id="imsg" role="alert"></div>
+    </form>
+  </div>
+</div></section>
+
+<style>
+#bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+#bar .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+#who{font-weight:700;flex:1 1 180px}
+.pill{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14.5px;white-space:nowrap}
+#timer.low{background:var(--ko)}
+#exits b{display:inline-block;width:11px;height:11px;border-radius:50%;background:#7fe0ad;margin-left:4px;vertical-align:-1px}
+#exits b.used{background:var(--or)}
+#saved{font-size:13px;color:#cfdbea}
+#fs{background:#fff4ec;color:var(--ink);border-bottom:2px solid var(--or)}
+#fs .wrap{padding-top:8px;padding-bottom:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#test{user-select:none;-webkit-user-select:none}
+#test textarea{user-select:text;-webkit-user-select:text}
+.part h2{font-size:24px;margin:30px 0 4px}
+.cons{color:var(--mute);margin:0 0 6px}
+.q{margin:0 0 12px;font-weight:700}
+.num{display:inline-block;min-width:34px;background:var(--navy);color:#fff;border-radius:8px;padding:1px 7px;margin-right:8px;font-size:14px;text-align:center}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer;min-height:44px}
+.opt input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--or)}
+.opt:has(input:checked){border-color:var(--or);background:#fff4ec}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.ctx{border-left:5px solid var(--or);background:#fff4ec;border-radius:12px;padding:12px 16px}
+details.ann{border:1px solid #efe3c4;border-left:5px solid #d9a400;background:#fffdf5;border-radius:12px;padding:10px 16px;margin:10px 0}
+details.ann summary{font-weight:800;color:#8a6700;cursor:pointer;min-height:30px}
+.pts{color:var(--or);font-weight:800;white-space:nowrap}
+textarea{resize:vertical;line-height:1.5}
+.cnt{font-size:12.5px;color:var(--mute);text-align:right}
+#end{text-align:center;padding:10px 0 50px}
+</style>
+<section id="run" class="hide">
+  <div id="bar"><div class="wrap">
+    <span id="who"></span>
+    <span class="pill" id="timer">60:00</span>
+    <span class="pill" id="exits">Sorties</span>
+    <span id="saved"></span>
+  </div></div>
+  <div id="fs" class="hide"><div class="wrap"><span>Vous n’êtes plus en plein écran.</span><button class="btn" id="fsb" type="button" style="padding:8px 14px">Revenir en plein écran</button></div></div>
+  <div class="wrap" id="test"></div>
+  <div class="wrap" id="end"><button class="btn" id="rendre" type="button" style="font-size:18px;padding:15px 28px">Rendre ma copie</button></div>
+</section>
+
+<style>
+#done{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy2),var(--navy));padding:20px}
+#done .card{max-width:520px;text-align:center}
+#done .big{font-size:44px;line-height:1}
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .card{max-width:480px;width:100%;text-align:center}
+.modal h2{margin-top:0}
+.warn h2{color:var(--ko)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+</style>
+<section id="done" class="hide"><div class="card"><div class="big" id="dicon">✓</div><h2 id="dtitle">Copie envoyée</h2><p id="dtext"></p></div></section>
+
+<div class="modal hide" id="mwarn"><div class="card warn"><h2 id="wtitle">Sortie détectée</h2><p id="wtext"></p><div class="acts"><button class="btn" id="wok" type="button">Je reprends le test</button></div></div></div>
+<div class="modal hide" id="mconf"><div class="card"><h2>Rendre votre copie ?</h2><p id="ctext"></p><div class="acts"><button class="btn2" id="cno" type="button">Continuer le test</button><button class="btn" id="cyes" type="button">Oui, je rends</button></div></div></div>
+<div class="modal hide" id="mresume"><div class="card warn"><h2>Test en cours</h2><p id="rtext"></p><div class="acts"><button class="btn" id="rgo" type="button">Reprendre le test</button></div></div></div>
+
+<script>
+{
+/* Adresse du service Google de M. Bensaad (Apps Script « Test CTC ») */
+const API='';
+
+const $=s=>document.querySelector(s);
+const KEY='mse-test-ctc-com-1';
+let S=null, rep={}, offset=0, away=false, armed=false, closing=false, tSave=null, dirty=false, local=0;
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function mem(v){try{if(v===undefined)return JSON.parse(localStorage.getItem(KEY)||'null');if(v===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,JSON.stringify(v))}catch(e){return null}}
+async function call(action,data,keep){
+  if(!API)throw new Error('Le test n’est pas encore installé. Prévenez M. Bensaad.');
+  const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({action},data)),keepalive:!!keep});
+  return r.json();
+}
+function show(id){['intro','run','done'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id))}
+function fullscreen(){const d=document.documentElement;try{const p=(d.requestFullscreen||d.webkitRequestFullscreen||(()=>0)).call(d);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const canFs=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+
+/* générateur pseudo-aléatoire propre à chaque copie (ordre des questions et des réponses) */
+function rng(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353)>>>0;return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- démarrage ---------- */
+$('#form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nom=$('#nom').value.trim(),prenom=$('#prenom').value.trim(),classe=$('#classe').value.trim();
+  if(!nom||!prenom){$('#imsg').textContent='Indiquez votre nom et votre prénom.';return}
+  if(!$('#ok').checked){$('#imsg').textContent='Cochez la case pour accepter les règles.';return}
+  fullscreen();
+  $('#go').disabled=true;$('#imsg').textContent='';
+  try{
+    const r=await call('start',{nom,prenom,classe});
+    if(!r.ok){$('#imsg').textContent=r.err||'Impossible de commencer.';$('#go').disabled=false;return}
+    mem({nom,prenom,classe});
+    begin(r,{nom,prenom,classe});
+  }catch(err){$('#imsg').textContent=err.message||'Connexion impossible. Vérifiez internet et réessayez.';$('#go').disabled=false}
+});
+
+/* rechargement pendant le test : la reprise compte comme une sortie */
+const saved=mem();
+if(saved&&saved.nom){
+  if(saved.done){finished(saved.done)}
+  else{
+    $('#rtext').innerHTML='Un test est en cours pour <b>'+esc(saved.prenom+' '+saved.nom)+'</b>. Vous avez quitté ou rechargé la page : <b>cela compte comme une sortie</b>.';
+    $('#mresume').classList.remove('hide');
+    $('#rgo').onclick=async()=>{
+      fullscreen();$('#rgo').disabled=true;
+      try{const r=await call('start',saved);$('#mresume').classList.add('hide');
+        if(!r.ok){mem(null);$('#imsg').textContent=r.err;$('#rgo').disabled=false;return}
+        if(r.closed){finished(r.statut);return}
+        begin(r,saved);
+        if(r.sorties)warn(r.sorties,r.max);
+      }catch(err){$('#rtext').textContent='Connexion impossible : '+(err.message||'réessayez.');$('#rgo').disabled=false}
+    };
+  }
+}
+
+function begin(r,id){
+  S=r;rep=r.reponses||{};offset=r.now-Date.now();local=r.sorties||0;
+  $('#who').textContent=id.prenom+' '+id.nom.toUpperCase()+(id.classe?' · '+id.classe:'');
+  render(r.sujet,r.sid);
+  show('run');paintExits(local,r.max);
+  setTimeout(()=>{armed=true},1500);
+  tick();setInterval(tick,1000);
+  setInterval(()=>{if(dirty)save()},30000);
+}
+
+/* ---------- affichage du sujet ---------- */
+function render(t,sid){
+  const r=rng(sid);let html='';
+  t.parties.forEach(p=>{
+    html+=`<div class="part"><h2>${esc(p.titre)}</h2><p class="cons">${esc(p.consigne)}</p>`;
+    if(p.type==='qcm'){
+      shuffle(p.questions,r).forEach((q,i)=>{
+        html+=`<div class="card" role="radiogroup" aria-labelledby="l-${q.id}"><p class="q" id="l-${q.id}"><span class="num">${i+1}</span>${esc(q.q)}</p>`+
+          shuffle(q.o.map((o,k)=>({o,k})),r).map(x=>`<label class="opt"><input type="radio" name="${q.id}" value="${x.k}"${String(rep[q.id])===String(x.k)?' checked':''}><span>${esc(x.o)}</span></label>`).join('')+`</div>`;
+      });
+    }
+    if(p.type==='classer'){
+      html+='<div class="card">'+p.items.map(it=>`<div class="row"><label for="s-${it.id}"><b>${esc(it.t)}</b></label><select id="s-${it.id}" name="${it.id}"><option value="">— choisir —</option>${p.cats.map((c,k)=>`<option value="${k}"${String(rep[it.id])===String(k)?' selected':''}>${esc(c)}</option>`).join('')}</select></div>`).join('')+'</div>';
+    }
+    if(p.type==='cas'){
+      html+=`<div class="ctx">${p.contexte}</div>`+p.annexes.map((a,i)=>`<details class="ann"${i<3?' open':''}><summary>${esc(a.t)}</summary>${a.html}</details>`).join('');
+      p.questions.forEach((q,i)=>{
+        html+=`<div class="card"><p class="q"><span class="num">C${i+1}</span>${esc(q.q)} <span class="pts">(${String(q.pts).replace('.',',')} pt${q.pts>1?'s':''})</span></p>
+          <textarea name="${q.id}" rows="${q.lignes||5}" spellcheck="true" autocomplete="off" aria-label="Réponse ${q.id}">${esc(rep[q.id]||'')}</textarea><div class="cnt" data-c="${q.id}"></div></div>`;
+      });
+    }
+    html+='</div>';
+  });
+  $('#test').innerHTML=html;
+  $('#test').querySelectorAll('textarea').forEach(count);
+}
+function count(ta){const n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;const c=document.querySelector(`[data-c="${ta.name}"]`);if(c)c.textContent=n+' mot'+(n>1?'s':'')}
+
+$('#test').addEventListener('input',e=>{
+  const el=e.target;if(!el.name)return;
+  rep[el.name]=el.value;dirty=true;if(el.tagName==='TEXTAREA')count(el);
+  $('#saved').textContent='Modifications non enregistrées';
+  clearTimeout(tSave);tSave=setTimeout(save,4000);
+});
+$('#test').addEventListener('change',e=>{if(e.target.name){rep[e.target.name]=e.target.value;dirty=true;clearTimeout(tSave);tSave=setTimeout(save,1500)}});
+
+async function save(){
+  if(!S||closing)return;dirty=false;
+  try{const r=await call('save',{sid:S.sid,reponses:rep});
+    if(r.closed){finished();return}
+    $('#saved').textContent='Enregistré à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){dirty=true;$('#saved').textContent='Hors ligne : nouvel essai dans 30 s'}
+}
+
+/* ---------- minuteur ---------- */
+function tick(){
+  if(!S||closing)return;
+  const left=Math.max(0,S.fin-(Date.now()+offset));
+  const m=Math.floor(left/60000),s=Math.floor(left/1000)%60;
+  $('#timer').textContent='⏱ '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  $('#timer').classList.toggle('low',left<5*60000);
+  if(left<=0)submit('temps');
+}
+
+/* ---------- anti-triche ---------- */
+function paintExits(n,max){$('#exits').innerHTML='Sorties '+Math.min(n,max)+'/'+max+' '+Array.from({length:max},(_,i)=>`<b class="${i<n?'used':''}"></b>`).join('')}
+function warn(n,max){
+  const reste=max-n;
+  $('#wtitle').textContent='Sortie '+n+' sur '+max+' autorisées';
+  $('#wtext').innerHTML=reste>0?`Vous avez quitté la page du test. Il vous reste <b>${reste} sortie${reste>1?'s':''} autorisée${reste>1?'s':''}</b>. À la ${max+1}e sortie, votre copie sera envoyée et bloquée.`:`<b>C’était votre dernière sortie autorisée.</b> Si vous quittez encore la page, votre copie sera envoyée et bloquée immédiatement.`;
+  $('#mwarn').classList.remove('hide');
+}
+$('#wok').onclick=()=>{$('#mwarn').classList.add('hide');if(canFs&&!isFs())fullscreen()};
+
+async function leave(){
+  if(!armed||away||closing||!S)return;
+  away=true;local++;
+  paintExits(local,S.max);
+  if(local>S.max){submit('fraude');return}
+  try{const r=await call('exit',{sid:S.sid,reponses:rep},true);
+    if(r.closed){finished(r.statut);return}
+    if(r.sorties>local){local=r.sorties;paintExits(local,S.max)}
+    if(local>S.max)submit('fraude');
+  }catch(e){}
+}
+function back(){if(!away)return;away=false;if(!closing&&S&&local<=S.max)warn(local,S.max)}
+document.addEventListener('visibilitychange',()=>{document.hidden?leave():back()});
+window.addEventListener('blur',()=>setTimeout(()=>{if(!document.hasFocus())leave()},300));
+window.addEventListener('focus',back);
+window.addEventListener('pagehide',()=>{if(S&&!closing&&armed){try{navigator.sendBeacon&&API&&navigator.sendBeacon(API,JSON.stringify({action:'save',sid:S.sid,reponses:rep}))}catch(e){}}});
+
+function fsCheck(){if(S&&!closing&&canFs)$('#fs').classList.toggle('hide',isFs())}
+document.addEventListener('fullscreenchange',fsCheck);document.addEventListener('webkitfullscreenchange',fsCheck);
+$('#fsb').onclick=fullscreen;
+
+['copy','cut','paste','drop','contextmenu','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(S&&!closing)e.preventDefault()}));
+document.addEventListener('keydown',e=>{if(S&&!closing&&(e.ctrlKey||e.metaKey)&&/^[cvxpsua]$/i.test(e.key))e.preventDefault()});
+
+/* ---------- remise ---------- */
+$('#rendre').onclick=()=>{
+  const t=[...document.querySelectorAll('#test [name]')];const names=[...new Set(t.map(x=>x.name))];
+  const vides=names.filter(n=>!String(rep[n]||'').trim()).length;
+  $('#ctext').textContent=vides?`Attention : ${vides} question${vides>1?'s':''} sans réponse. Une fois rendue, la copie ne peut plus être modifiée.`:'Toutes les questions ont une réponse. Une fois rendue, la copie ne peut plus être modifiée.';
+  $('#mconf').classList.remove('hide');
+};
+$('#cno').onclick=()=>$('#mconf').classList.add('hide');
+$('#cyes').onclick=()=>{$('#mconf').classList.add('hide');submit('normal')};
+
+async function submit(motif){
+  if(closing)return;closing=true;
+  $('#rendre').disabled=true;$('#saved').textContent='Envoi de la copie…';
+  for(let i=0;i<4;i++){
+    try{const r=await call('submit',{sid:S.sid,reponses:rep,motif},true);
+      if(r.ok){finished(r.statut||(motif==='fraude'?'fraude':''));return}
+    }catch(e){}
+    await new Promise(ok=>setTimeout(ok,2500));
+  }
+  finished('Envoi incertain : appelez M. Bensaad sans fermer cette page.',true);
+}
+function finished(statut,erreur){
+  closing=true;
+  const m=mem();if(m&&!erreur){m.done=statut||'rendue';mem(m)}
+  try{if(isFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}
+  ['#mwarn','#mconf','#mresume'].forEach(x=>$(x).classList.add('hide'));
+  const fraude=/fraude/i.test(statut||'');
+  $('#dicon').textContent=erreur?'!':fraude?'⛔':'✓';
+  $('#dtitle').textContent=erreur?'Attention':fraude?'Copie envoyée et bloquée':'Copie envoyée';
+  $('#dtext').textContent=erreur?statut:fraude?'Vous avez quitté la page plus de deux fois. Votre copie a été envoyée automatiquement à M. Bensaad avec un signalement.':/temps/.test(statut||'')?'Le temps est écoulé : votre copie a été envoyée automatiquement à M. Bensaad.':'Votre copie a bien été envoyée à M. Bensaad. Vous pouvez fermer cette page.';
+  show('done');
+}
+}
+</script>
+</body></html>
