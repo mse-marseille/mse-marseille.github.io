@@ -68,7 +68,10 @@ window.initChapter=function(CH,METH,POOL){
   const N=CH.num; let st=Store.ch(N); let COR=null;
   ['seen','retry','old','oldtbl','hl','direct'].forEach(k=>{if(!st[k])st[k]={}});
   const QA={};CH.acts.forEach(a=>a.qs.forEach(q=>QA[q.n]=a.num));
-  const vis=n=>(st.done[QA[n]]||st.seen[n])&&!st.retry[n];
+  const vis=n=>st.done[QA[n]]&&!st.retry[n];
+  // corrigé accessible uniquement après avoir traité et validé toute l'activité
+  st.seen={};Object.keys(st.direct).forEach(a=>{const A=CH.acts.find(x=>x.num==a);
+    if(A&&!A.qs.every(q=>(st.ans[q.n]||'').trim().length>=8||(st.tbl[q.n]||[]).some(v=>(v||'').trim())))delete st.done[a];delete st.direct[a]});
   const save=()=>{st.pct=chapterPct();Store.setCh(N,st);refresh()};
   const allQs=CH.acts.flatMap(a=>a.qs);
   const totalPts=allQs.reduce((s,q)=>s+q.pts,0);
@@ -95,7 +98,7 @@ window.initChapter=function(CH,METH,POOL){
         ${a.qs.map(q=>`<div class="q" data-n="${q.n}">
           <div class="qt"><span class="qn">${q.n}</span><div style="flex:1">${q.html}<div class="pts">${fmt(q.pts)} pt${q.pts>1?'s':''}</div></div></div>
           ${q.res?`<div class="res">${q.res}</div>`:''}
-          <div class="tools"><button class="chip" data-tip="m${q.n}">🧭 Méthode « ${q.verb} »</button>${q.hint?`<button class="chip" data-tip="h${q.n}">💡 Coup de pouce</button>`:''}<button class="chip seechip" data-see="${q.n}">✅ Voir le corrigé de cette question</button></div>
+          <div class="tools"><button class="chip" data-tip="m${q.n}">🧭 Méthode « ${q.verb} »</button>${q.hint?`<button class="chip" data-tip="h${q.n}">💡 Coup de pouce</button>`:''}</div>
           <div class="qdocbar"></div><div class="qdocs"></div>
           <div class="tip" id="m${q.n}"><b>Méthode — ${q.verb}</b><ul>${(METH[q.verb]||METH.Expliquez).map(x=>`<li>${x}</li>`).join('')}</ul></div>
           ${q.hint?`<div class="tip" id="h${q.n}"><b>Coup de pouce :</b> ${q.hint}</div>`:''}
@@ -103,7 +106,7 @@ window.initChapter=function(CH,METH,POOL){
           <div class="retry" id="r${q.n}"></div>
           <div class="cor" id="c${q.n}"></div>
         </div>`).join('')}
-        <div class="finish"><button class="btn finishbtn">✔ J’ai terminé l’activité : voir le corrigé</button><button class="btn line directbtn">👁 Accéder directement au corrigé</button><button class="btn retrybtn">🔁 Refaire les questions à revoir</button><span class="msg"></span></div>
+        <div class="finish"><button class="btn finishbtn">✔ J’ai terminé l’activité : voir le corrigé</button><button class="btn retrybtn">🔁 Refaire les questions à revoir</button><span class="msg"></span></div>
         <div class="ascore"></div>
       </div></article>`}).join('');
 
@@ -117,34 +120,28 @@ window.initChapter=function(CH,METH,POOL){
     const h=e.target.closest('.act > header'); if(h){h.parentElement.classList.toggle('closed');return}
     const t=e.target.closest('[data-tip]'); if(t){$('#'+t.dataset.tip).classList.toggle('on');return}
     const f=e.target.closest('.finishbtn'); if(f){finish(f.closest('.act'));return}
-    const dr=e.target.closest('.directbtn'); if(dr){direct(dr.closest('.act'));return}
     const rb=e.target.closest('.retrybtn'); if(rb){startRetry([rb.closest('.act')]);return}
-    const se=e.target.closest('[data-see]'); if(se){const n=se.dataset.see;st.seen[n]=true;delete st.retry[n];save();const q=se.closest('.q');paintQ(q);paintAct(q.closest('.act'));$('#c'+n).scrollIntoView({behavior:'smooth',block:'center'});return}
     const rv=e.target.closest('.rvalid'); if(rv){const q=rv.closest('.q');const n=q.dataset.n;delete st.retry[n];st.seen[n]=true;save();paintQ(q);paintAct(q.closest('.act'));$('#c'+n).scrollIntoView({behavior:'smooth',block:'center'});return}
     const ev=e.target.closest('.eval button'); if(ev){const n=ev.closest('.q').dataset.n;st.ev[n]=+ev.dataset.v;delete st.old[n];delete st.oldtbl[n];save();paintEval(ev.closest('.q'));paintAct(ev.closest('.act'));}
   });
   function answered(q){const ta=$('textarea.ans',q).value.trim().length>=8;const cells=$$('td.fill textarea',q);const tb=cells.length&&cells.filter(c=>c.value.trim()).length>=Math.ceil(cells.length*0.6);return ta||tb}
   const toRedo=act=>$$('.q',act).filter(q=>{const n=q.dataset.n;return vis(n)&&st.ev[n]!==undefined&&st.ev[n]<1});
-  function checkReady(act){const qs=$$('.q',act);const k=qs.filter(answered).length;const b=$('.finishbtn',act),d=$('.directbtn',act),r=$('.retrybtn',act);const a=+act.dataset.a;
+  function checkReady(act){const qs=$$('.q',act);const k=qs.filter(answered).length;const b=$('.finishbtn',act),r=$('.retrybtn',act);const a=+act.dataset.a;
     const redo=toRedo(act).length, pending=qs.filter(q=>st.retry[q.dataset.n]).length;
     r.style.display=redo?'':'none'; r.textContent=`🔁 Refaire ${redo>1?'les '+redo+' questions':'la question'} à revoir`;
-    if(st.done[a]){b.style.display='none';d.style.display='none';
+    if(st.done[a]){b.style.display='none';
       $('.msg',act).textContent=pending?`Nouvelle tentative : ${pending} question${pending>1?'s':''} à refaire, puis validez pour revoir le corrigé.`:redo?'Corrigé débloqué. Vous pouvez retravailler les questions « En partie » ou « À revoir ».':'Activité terminée : corrigé débloqué.';return}
-    b.style.display='';d.style.display='';
-    b.disabled=k<qs.length; $('.msg',act).textContent=k<qs.length?`${k} / ${qs.length} réponses rédigées : répondez à toutes les questions pour débloquer le corrigé (ou accédez-y directement).`:'Toutes les réponses sont rédigées : vous pouvez débloquer le corrigé.';
+    b.style.display='';
+    b.disabled=k<qs.length; $('.msg',act).textContent=k<qs.length?`${k} / ${qs.length} réponses rédigées : répondez à toutes les questions pour débloquer le corrigé.`:'Toutes les réponses sont rédigées : vous pouvez débloquer le corrigé.';
     $$('.stepnav span',act).forEach((s,i)=>s.classList.toggle('on',i===(k?1:0)));}
   function finish(act){const a=+act.dataset.a;st.done[a]=true;save();openCor(act);paintAct(act);
     $('.cor.on',act)&&$('.cor.on',act).scrollIntoView({behavior:'smooth',block:'center'});}
-  function direct(act){const qs=$$('.q',act);const k=qs.filter(answered).length;
-    if(k<qs.length&&!confirm(`Vous avez rédigé ${k} réponse${k>1?'s':''} sur ${qs.length}.\nAfficher quand même tout le corrigé de l’activité ?`))return;
-    st.direct[act.dataset.a]=true;finish(act);}
   function paintQ(q){const n=q.dataset.n;const box=$('#c'+n);const v=vis(n);
     if(v){if(!box.dataset.ok){const c=cor()[n];box.dataset.ok=1;
         box.innerHTML=`<h5>✅ Corrigé — ${c?c.t:''}</h5><div class="content">${c?c.h:''}</div>
         <div class="eval"><b>Je compare et je m’évalue :</b><button data-v="1" class="v1">Réussi</button><button data-v="0.5" class="v5">En partie</button><button data-v="0" class="v0">À revoir</button></div>`}
       box.classList.add('on');paintEval(q)}
     else box.classList.remove('on');
-    $('.seechip',q).style.display=v?'none':'';
     paintRetry(q);}
   function paintRetry(q){const n=q.dataset.n;const r=$('#r'+n);
     if(!st.retry[n]){r.classList.remove('on');r.innerHTML='';return}
