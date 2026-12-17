@@ -96,6 +96,7 @@ window.initChapter=function(CH,METH,POOL){
           <div class="qt"><span class="qn">${q.n}</span><div style="flex:1">${q.html}<div class="pts">${fmt(q.pts)} pt${q.pts>1?'s':''}</div></div></div>
           ${q.res?`<div class="res">${q.res}</div>`:''}
           <div class="tools"><button class="chip" data-tip="m${q.n}">🧭 Méthode « ${q.verb} »</button>${q.hint?`<button class="chip" data-tip="h${q.n}">💡 Coup de pouce</button>`:''}<button class="chip seechip" data-see="${q.n}">✅ Voir le corrigé de cette question</button></div>
+          <div class="qdocbar"></div><div class="qdocs"></div>
           <div class="tip" id="m${q.n}"><b>Méthode — ${q.verb}</b><ul>${(METH[q.verb]||METH.Expliquez).map(x=>`<li>${x}</li>`).join('')}</ul></div>
           ${q.hint?`<div class="tip" id="h${q.n}"><b>Coup de pouce :</b> ${q.hint}</div>`:''}
           <textarea class="ans" placeholder="Rédigez votre réponse ici (elle est enregistrée automatiquement sur cet appareil)…" rows="${Math.max(3,Math.min(9,(q.lines||2)+1))}"></textarea>
@@ -241,6 +242,20 @@ textarea.flash{animation:hlflash 1s}
 .redobox .btn{margin-top:8px}
 .redohead{background:#fff8f2;border:1px solid #f7d6bf;border-radius:10px;padding:8px 12px;margin-bottom:10px}
 .redook{color:#1e7a46;font-weight:700}
+details.coursx{margin:14px 0 4px;border:2px solid #cfe0f3;background:#f5f9fe;border-radius:12px;padding:0 14px}
+details.coursx>summary{cursor:pointer;font-weight:800;color:#1F3A5F;padding:10px 0;list-style-position:inside}
+details.coursx .cx-b{padding-bottom:10px}
+details.cx-s{border-top:1px solid #d9e6f4;padding:2px 0}details.cx-s>summary{cursor:pointer;font-weight:700;color:#2c5384;padding:7px 0}
+.qdocbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;font-size:13.5px;color:#5b6575}
+.qdocbar:empty{display:none}
+.qdocbar .dchip{border:1.5px solid #bcd3ec;background:#eef5fd;color:#1F3A5F;border-radius:99px;padding:4px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qdocbar .dchip.on{background:#1F3A5F;color:#fff;border-color:#1F3A5F}
+.qdocbar .dall{background:none;border:0;color:#E8590C;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline}
+.qunit{margin:8px 0;border:2px solid #cfe0f3;border-left:6px solid #1F3A5F;background:#fbfdff;border-radius:10px;max-height:60vh;overflow:auto}
+.qunit .qu-h{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#eef5fd;padding:6px 10px;font-weight:800;color:#1F3A5F;font-size:13.5px}
+.qunit .qu-h button{border:0;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;font-weight:700;color:#1F3A5F}
+.qunit .qub{padding:6px 12px}
+@media print{.qdocbar,.qdocs{display:none!important}}
 @media print{.hlbar,#hltool,#hlpop,.seechip,.retry{display:none!important}}`;document.head.appendChild(css)}
     const COLS=['j','v','r','b'];
     const tool=document.getElementById('hltool')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'hltool'}));
@@ -263,17 +278,18 @@ textarea.flash{animation:hlflash 1s}
     function setRange(a,s,e,c){let R=(st.hl[a]||[]).flatMap(r=>r[1]<=s||r[0]>=e?[r]:[...(r[0]<s?[[r[0],s,r[2]]]:[]),...(r[1]>e?[[e,r[1],r[2]]]:[])]);
       if(c!=='x')R.push([s,e,c]);R.sort((x,y)=>x[0]-y[0]);
       const M=[];R.forEach(r=>{const l=M[M.length-1];if(l&&l[1]>=r[0]&&l[2]===r[2])l[1]=Math.max(l[1],r[1]);else M.push(r.slice())});
-      st.hl[a]=M;Store.setCh(N,st);apply(docsOf(a),M);}
-    const textOfMark=m=>{const d=m.closest('.docs');return $$('mark.hl[data-r="'+m.dataset.r+'"]',d).map(x=>x.textContent).join(' ').replace(/\s+/g,' ').trim()};
+      st.hl[a]=M;Store.setCh(N,st);apply(docsOf(a),M);refreshClones(a);}
+    const textOfMark=m=>{const d=docsOf(m.closest('.act').dataset.a);return $$('mark.hl[data-r="'+m.dataset.r+'"]',d).map(x=>x.textContent).join(' ').replace(/\s+/g,' ').trim()};
     const place=(el,rect)=>{el.classList.add('on');const w=el.offsetWidth,h=el.offsetHeight;
       let x=rect.left+window.scrollX+rect.width/2-w/2;x=Math.max(window.scrollX+6,Math.min(x,window.scrollX+document.documentElement.clientWidth-w-6));
       let y=rect.top+window.scrollY-h-10;if(rect.top-h-10<70)y=rect.bottom+window.scrollY+10;el.style.left=x+'px';el.style.top=y+'px'};
     const hide=()=>{tool.classList.remove('on');pop.classList.remove('on')};
     let cur=null;
     function selCheck(){const sel=window.getSelection();if(!sel.rangeCount||sel.isCollapsed){tool.classList.remove('on');cur=null;return}
-      const r=sel.getRangeAt(0);const d=(r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentNode).closest('.docs');
+      const r=sel.getRangeAt(0);const d=(r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentNode).closest('.docs,.qub');
       if(!d||!host.contains(d)||!r.toString().trim()){tool.classList.remove('on');cur=null;return}
-      const s=offOf(d,r.startContainer,r.startOffset),e=offOf(d,r.endContainer,r.endOffset);if(e<=s)return;
+      const base=d.classList.contains('qub')?+d.dataset.base:0;
+      const s=base+offOf(d,r.startContainer,r.startOffset),e=base+offOf(d,r.endContainer,r.endOffset);if(e<=s)return;
       cur={a:d.closest('.act').dataset.a,s,e};pop.classList.remove('on');place(tool,r.getBoundingClientRect());}
     let tmr;document.addEventListener('selectionchange',()=>{clearTimeout(tmr);tmr=setTimeout(selCheck,250)});
     document.addEventListener('mouseup',()=>setTimeout(selCheck,10));
@@ -309,12 +325,58 @@ textarea.flash{animation:hlflash 1s}
       const before=v.slice(0,p),after=v.slice(p);const ins=(before&&!/\s$/.test(before)?' ':'')+txt+(after&&!/^\s/.test(after)?' ':'');
       t.value=before+ins+after;t.dispatchEvent(new Event('input',{bubbles:true}));t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');
       t.focus();t.setSelectionRange((before+ins).length,(before+ins).length)});
+    // rappel du cours lié à l'activité + barre « documents » sous chaque question
+    const U={};
+    function coursExcerpt(A){const pc=$('#p-cours .content');if(!pc)return null;const kids=[...pc.children];let from=-1,to=-1,title='';
+      const mk=kids.findIndex(k=>k.classList.contains('go-act')&&k.dataset.a==A.num);
+      if(mk>=0){to=mk;from=0;for(let i=mk-1;i>=0;i--)if(kids[i].classList.contains('go-act')){from=i+1;break}
+        title=kids.slice(from,to).filter(k=>/^H[23]$/.test(k.tagName)).map(x=>x.textContent.trim()).join(' · ')}
+      else{if(kids.some(k=>k.classList.contains('go-act')))return null;
+        const hs=kids.map((k,i)=>[k,i]).filter(([k])=>/^H3$/.test(k.tagName)&&/^\s*\d+\s*[.)]/.test(k.textContent));if(!hs.length)return null;
+        const secs=hs.map(([h,i],j)=>({h,nodes:kids.slice(i+1,j+1<hs.length?hs[j+1][1]:kids.length).filter(k=>!k.matches('.go-act,script,style,h2'))}));
+        // section la plus proche du sujet de l'activité (ouverte seulement si la correspondance est nette)
+        const W=wordsOf(A.title+' '+A.qs.map(q=>q.html).join(' ')),T=wordsOf(A.title);
+        const sc=secs.map(x=>{const st=wordsOf(x.nodes.map(n=>n.textContent).join(' ')),sh=wordsOf(x.h.textContent);let v=0;W.forEach(w=>{if(st.has(w))v++});T.forEach(w=>{if(sh.has(w))v+=3});return v});
+        const ord=sc.map((v,i)=>[v,i]).sort((x,y)=>y[0]-x[0]);const best=ord[0][0]>=8&&ord[0][0]>=2*((ord[1]||[0])[0])?ord[0][1]:-1;
+        return {title:'Guide des notions du chapitre',guide:secs.map((x,i)=>({title:x.h.textContent.trim(),nodes:x.nodes,open:i===best}))}}
+      const nodes=kids.slice(from,to).filter(k=>!k.matches('.b-obj,.infot,.go-act,script,style'));
+      return nodes.length&&nodes.some(n=>n.textContent.trim())?{title,nodes}:null}
+    const STOPW=new Set('avec dans pour plus vous votre leur leurs elle elles sont cette entre sans sous chez comme quel quelle quels quelles pourquoi selon apres avant aussi tout tous toute toutes etre avoir fait faire donnez citez expliquez identifiez justifiez presentez proposez indiquez calculez classez redigez situation entreprise salaries salarie agent agents client clients exemple deux trois quatre chaque doit peut partie quoi'.split(' '));
+    const wordsOf=t=>new Set((String(t).replace(/<[^>]+>/g,' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9]{4,}/g)||[]).filter(w=>!STOPW.has(w)));
+    const short=t=>{t=t.replace(/\s+/g,' ').trim();if(t.length>2&&t===t.toUpperCase())t=t.split(' ').map((w,i)=>/^(CPS|ESS|RSE|TPE|PME|CA|SAS|SARL|EHPAD|BTS|MSE|IDCC|ETP|CDI|CDD|E\d|B2[BCG]|SONCAS|AO|DUERP|EPI|PSE)$/.test(w.replace(/[^A-Z0-9]/g,''))?w:i?w.toLowerCase():w.charAt(0)+w.slice(1).toLowerCase()).join(' ');return t.length>48?t.slice(0,46)+'…':t};
+    $$('.act',host).forEach(act=>{const a=act.dataset.a;const d=$('.docs',act);if(!d)return;const A=CH.acts.find(x=>x.num==a);
+      if(A&&!$('details.coursx',d)){const ex=coursExcerpt(A);if(ex){const box=document.createElement('details');box.className='coursx';box.open=true;
+        const cl=n=>{const c=n.cloneNode(true);if(c.removeAttribute)c.removeAttribute('id');$$('[id]',c).forEach(x=>x.removeAttribute('id'));return c};
+        if(ex.guide){box.innerHTML=`<summary>📘 ${esc(ex.title)} : ouvrez la partie utile</summary><div class="cx-b"></div>`;
+          ex.guide.forEach(g=>{const sd=document.createElement('details');sd.className='cx-s';sd.open=g.open;sd.innerHTML=`<summary>${esc(g.title)}</summary>`;g.nodes.forEach(n=>sd.appendChild(cl(n)));box.lastChild.appendChild(sd)})}
+        else{box.innerHTML=`<summary>📘 Rappel du cours utile pour cette activité${ex.title?' — '+esc(ex.title):''}</summary><div class="cx-b"></div>`;
+          ex.nodes.forEach(n=>box.lastChild.appendChild(cl(n)))}
+        d.appendChild(box)}}
+      const units=[];[...d.children].forEach(el=>{
+        if(el.matches('.box')&&!el.matches('.b-consigne')){const bt=$('.bt',el);units.push({el,t:'📄 '+short(bt?bt.textContent:'Document')})}
+        else if(el.matches('.tw,table'))units.push({el,t:'📊 Tableau'});
+        else if(el.matches('details.coursx'))units.push({el:$('.cx-b',el),t:$('.cx-s',el)?'📘 Guide des notions':'📘 Cours'+(ex2(el)?' : '+short(ex2(el)):'')})});
+      U[a]=units;
+      if(units.length)$$('.q',act).forEach(q=>{$('.qdocbar',q).innerHTML=`<span>Documents pour répondre :</span>`+units.map((u,i)=>`<button class="dchip" data-u="${i}" title="Afficher ce document juste au-dessus de votre réponse">${esc(u.t)}</button>`).join('')+(units.length>1?`<button class="dall">tout afficher</button>`:'')});
+    });
+    function ex2(el){const sm=$('summary',el);const m=sm&&sm.textContent.split(' — ');return m&&m.length>1?m.slice(1).join(' — '):''}
+    function cloneUnit(a,u){const unit=U[a][u];const d=docsOf(a);const w=document.createElement('div');w.className='qunit';w.dataset.u=u;
+      w.innerHTML=`<div class="qu-h"><span>${esc(unit.t)}</span><button class="qu-x" title="Masquer">✕</button></div><div class="qub" data-base="${offOf(d,unit.el,0)}"></div>`;
+      const c=unit.el.cloneNode(true);$$('[id]',c).forEach(x=>x.removeAttribute('id'));if(c.tagName==='DETAILS')c.open=true;$('.qub',w).appendChild(c);return w}
+    function refreshClones(a){const act=$('#act'+a);if(!act)return;$$('.qunit',act).forEach(w=>{const n=cloneUnit(a,+w.dataset.u);w.replaceWith(n)})}
+    function toggleUnit(q,u,force){const a=q.closest('.act').dataset.a;const box=$('.qdocs',q);const ex=$('.qunit[data-u="'+u+'"]',box);
+      const on=force!==undefined?force:!ex;if(ex&&!on)ex.remove();
+      if(on&&!ex){const w=cloneUnit(a,u);const after=[...box.children].find(x=>+x.dataset.u>u);box.insertBefore(w,after||null)}
+      $('.dchip[data-u="'+u+'"]',q).classList.toggle('on',on)}
+    host.addEventListener('click',e=>{const c=e.target.closest('.dchip');if(c){toggleUnit(c.closest('.q'),+c.dataset.u);return}
+      const al=e.target.closest('.dall');if(al){const q=al.closest('.q');const n=U[q.closest('.act').dataset.a].length;const all=$$('.qunit',q).length<n;for(let i=0;i<n;i++)toggleUnit(q,i,all);al.textContent=all?'tout masquer':'tout afficher';return}
+      const x=e.target.closest('.qu-x');if(x){const w=x.closest('.qunit');toggleUnit(w.closest('.q'),+w.dataset.u,false)}});
     // barre d'aide + restauration
     $$('.act',host).forEach(act=>{const a=act.dataset.a;const d=$('.docs',act);if(!d)return;
       d.insertAdjacentHTML('beforebegin',`<div class="hlbar"><span>🖍 <b>Surlignez</b> un passage des documents en le sélectionnant, puis <b>glissez-le</b> dans une case réponse (ou cliquez dessus pour l’insérer).</span><button class="chip hlclear" data-a="${a}">Effacer mes surlignages</button></div>`);
       try{apply(d,st.hl[a]||[])}catch(err){st.hl[a]=[]}});
     host.addEventListener('click',e=>{const c=e.target.closest('.hlclear');if(!c)return;const a=c.dataset.a;
-      if((st.hl[a]||[]).length&&confirm('Effacer tous vos surlignages de cette activité ?')){st.hl[a]=[];Store.setCh(N,st);apply(docsOf(a),[])}});
+      if((st.hl[a]||[]).length&&confirm('Effacer tous vos surlignages de cette activité ?')){st.hl[a]=[];Store.setCh(N,st);apply(docsOf(a),[]);refreshClones(a)}});
   }
   function fmt(x){return (Math.round(x*100)/100).toString().replace('.',',')}
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
